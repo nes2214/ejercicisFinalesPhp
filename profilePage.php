@@ -5,79 +5,86 @@ include './inc/header.php';
 
 if(empty($_SESSION['usuario'])){
     header("Location: loginForms.php");
+    exit();
 }
 ?>
+<div class="container d-flex justify-content-center mt-5">
+    <div class="card shadow p-4 mb-3">
+        <h1 class="text-center mb-4">Profile Page</h1>
+        <form action="" method="post">
+            <div class="mb-3">
+                <label><strong> Usuari: </strong><?php echo $_SESSION['usuario']?> </label> <br>
+            </div>
+            <div class="mb-3">
+                <label><strong> Password: </strong>
+                    <input type="password" name="pwd" value="<?php echo $_SESSION['password']?>">
+                </label> <br>
+            </div>
+            <div class="mb-3">
+                <label> <strong> Rol: </strong> <?php echo $_SESSION['rol'] ?></label><br>
+            </div>
+            <div class="mb-3">
+                <label><strong> Visits: </strong> <?php echo $_SESSION['visitas'] ?></label><br>
+            </div>
+            
+            <button type="submit" class="btn btn-success w-100">Cambiar Contraseña</button>
+            <button type="submit" class="btn btn-danger w-100 mt-4">Logout</button>
+            
+        </form>
+    </div>
 
-<form action="" method="post">
-    <label for="">Usuari: <?php echo $_SESSION['usuario']?> </label> <br>
+</div>
+< <?php 
+    if (isset($_GET['error'])) {
+        echo "<p style='color:red'>".$_GET['error']."</p>";
+    }
+    ?> <?php
 
-    <label for="">Password:
-        <input type="password" name="pwd" value=<?php echo $_SESSION['password']?>>
-    </label> <br>
-    <label for="">Rol: <?php echo $_SESSION['rol']?></label><br>
-    <label for="">Visits: <?php echo $_SESSION['visitas'] ?></label><br>
-    <button type="submit">Cambiar Contraseña</button>
-</form>
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    if (!isset($_POST['pwd']) || $_POST['pwd'] === "") {
+        header("Location: profilePage.php?error=Debes introducir una contraseña");
+        exit();
+    }
 
-<?php
+    $archivo = "files/users.txt";
 
+    if (!file_exists($archivo)) {
+        header("Location: loginForms.php?error=No hay usuarios registrados");
+        exit();
+    }
 
-    if($_SERVER['REQUEST_METHOD'] === 'POST') {
-        if(isset($_POST['pwd'])){
-            $_SESSION['password'] = $_POST['pwd'];
-            header("Location: profilePage.php");
+    $fh = fopen($archivo, "r");
+    $lineasActualizadas = [];
+    $userFound = false;
 
-             $archivo = "files/users.txt";
+    while (($linea = fgets($fh)) !== false) {
 
-                if (!file_exists($archivo)) {
-                    header("Location: loginForms.php?error=No hay usuarios registrados");
-                    exit();
-                }
+        $linea = trim($linea);
+        if ($linea === "") continue;
 
-                $fh = fopen($archivo, "r");
-                $userFound = false;
-                $lineasActualizadas = [];
+        list($u, $p, $r, $v) = explode(";", $linea);
 
-                while (($linea = fgets($fh)) !== false) {
+        if ($_SESSION['usuario'] === $u) {
+            $p = $_POST['pwd'];
+            $userFound = true;
 
-                            $linea = trim($linea);
-                            if ($linea === "") continue;
-
-                            list($u, $p, $r, $v) = explode(";", $linea);
-                            $p = $_POST['pwd'];
-                    
-
-
-                            // Actualizar línea del archivo con nuevas visitas
-                            $lineasActualizadas[] = "$u;$p;$r;$v";
-                            
-
-                            // Reescribir archivo con todas las líneas actualizadas
-                            file_put_contents($archivo, implode("\n", $lineasActualizadas) . "\n");
-                            fclose($fh);
-                            header("Location: profilePage.php");
-                            exit();
-                        
-                        
-                            
-                }
+            $_SESSION['password'] = $p;
         }
 
-    
+        $lineasActualizadas[] = "$u;$p;$r;$v";
+    }
 
-   
+    fclose($fh);
 
     if (!$userFound) {
         header("Location: loginForms.php?error=El usuario no existe");
         exit();
     }
-        }
 
-
-    
-
-?>
-<?php
-include './inc/footer.php'; 
-?>
+   
+    file_put_contents($archivo, implode("\n", $lineasActualizadas) . "\n");
+    header("Location: profilePage.php");
+    exit();
+}
+?> <?php include './inc/footer.php'; ?>

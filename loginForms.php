@@ -1,25 +1,32 @@
 <?php 
-
-
 include './inc/header.php'; 
 ?>
-    <h2>Iniciar sesión</h2>
 
-    <?php 
-    if (isset($_GET['error'])) {
-        echo "<p style='color:red'>".$_GET['error']."</p>";
-    }
-    ?>
+<?php 
+if (isset($_GET['error'])) {
+    echo "<div class='alert alert-danger text-center w-50 mx-auto'>".$_GET['error']."</div>";
+}
+?>
 
-<form action="login.php" method="POST">
-    <label>Usuario:</label><br>
-    <input type="text" name="usuario"><br><br>
+<div class="container d-flex justify-content-center mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Iniciar sesión</h2>
 
-    <label>Contraseña:</label><br>
-    <input type="password" name="pwd"><br><br>
+        <form action="login.php" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Usuario:</label>
+                <input type="text" class="form-control" name="usuario" required>
+            </div>
 
-    <button type="submit">Entrar</button>
-</form>
+            <div class="mb-3">
+                <label class="form-label">Contraseña:</label>
+                <input type="password" class="form-control" name="pwd" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+        </form>
+    </div>
+</div>
 
 <?php
 include './inc/footer.php'; 

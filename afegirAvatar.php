@@ -21,12 +21,12 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                     
                     
                 } else {
-                    header("Location: formAfegirAvatar.php?error=No se ha podido guardar" );
+                    header("Location: avatarManagment.php?error=No se ha podido guardar" );
                 }
                 
 
         }else{
-            header("Location: formAfegirAvatar.php?error=No se ha podido guardar" );
+            header("Location: avatarManagment.php?error=No se ha podido guardar" );
         }
     }
     

@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container-fluid">
-    <a class="navbar-brand fw-semibold" href="/Examen1/home.php">Home</a>
+    <a class="navbar-brand fw-semibold" href="/ExamenAcabado/home.php">Home</a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
@@ -9,17 +9,14 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
-          <a class="nav-link" href="/Examen1/profilePage.php">Profile Page</a>
+          <a class="nav-link" href="/ExamenAcabado/profilePage.php">Profile Page</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/Examen1/avatarManagment.php">Avatar Management</a>
+          <a class="nav-link" href="/ExamenAcabado/avatarManagment.php">Avatar Management</a>
         </li>
+        <li class=  "nav-item">
+          <a class="nav-link bg-primary rounded ml-5" href="/ExamenAcabado/logout.php">Logout</a>
         </li>
-            <li class="nav-item">
-          <a class="nav-link" href="/Examen1/formAfegirAvatar.php">Afegir Avatar</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link bg-primary rounded ml-5" href="/Examen1/logout.php">Logout</a>
       </ul>
     </div>
   </div>

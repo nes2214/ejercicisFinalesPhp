@@ -1,1 +1,2 @@
-Nestor;Nestor2006;advanced;8
+Joan;aa;basic;2
+Nestor;Nestor123;advanced;4
